@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="todo-header">
+        <div class="header-top">
+          <span class="badge">Task Manager</span>
+          <span class="storage-pill" id="storage-status" aria-live="polite">Saved locally</span>
+        </div>
+        <h1 id="app-title">To-Do List</h1>
+        <p class="subtitle">Organize your tasks. Changes save automatically in your browser.</p>
+      </header>
+
+      <form id="todo-form" class="todo-form" novalidate>
+        <label for="task-input" class="sr-only">New task</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="task-input"
+            name="task"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+            maxlength="160"
+            aria-describedby="form-feedback"
+          >
+          <button type="submit" id="add-btn" class="btn-primary">Add</button>
+        </div>
+        <p id="form-feedback" class="form-feedback" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <div class="toolbar" aria-label="Task filters and summary">
+        <p id="task-count" class="task-count" aria-live="polite">0 tasks left</p>
+        <div class="filter-group" id="filter-group" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="done" role="tab" aria-selected="false">Done</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p id="empty-title" class="empty-title">No tasks yet</p>
+        <p id="empty-subtitle" class="empty-subtitle">Type a task above and press Enter or click Add.</p>
+      </div>
+
+      <footer class="todo-footer">
+        <span id="completed-summary" class="completed-summary">0 completed</span>
+        <button type="button" id="clear-completed-btn" class="btn-ghost" disabled>Clear completed</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
